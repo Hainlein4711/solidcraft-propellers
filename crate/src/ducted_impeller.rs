@@ -128,42 +128,39 @@ pub fn steps(r: &Request, x0: f64) -> Vec<Step> {
     ));
 
     if r.include_shroud {
-        let inner_d = r.rotor_diameter + 2.0 * r.tip_clearance;
-        let outer_d = inner_d + 2.0 * r.shroud_wall;
+        let inner_r = r.rotor_diameter * 0.5 + r.tip_clearance;
+        let outer_r = inner_r + r.shroud_wall;
         let shroud_h = r.height * 1.4;
-        let scx = x0 + r.rotor_diameter + 12.0 + outer_d * 0.5;
+        let flare_h = (shroud_h * 0.25).min(6.0);
+        let flare_r = inner_r + r.shroud_wall * 0.65;
+        let scx = x0 + r.rotor_diameter + 12.0 + outer_r;
         let scy = cy;
 
-        out.push(common::cylinder_step(
-            1,
-            true,
-            SHROUD_NAME,
-            [scx, scy, 0.0],
-            outer_d,
-            shroud_h,
-            None,
-            "new",
+        let wall_pts = vec![
+            [scx + inner_r, 0.0],
+            [scx + outer_r, 0.0],
+            [scx + outer_r, shroud_h],
+            [scx + flare_r, shroud_h],
+            [scx + inner_r, shroud_h - flare_h],
+        ];
+        out.push(common::sketch_step(
+            common::SKETCH_CREATE,
+            json!({"plane": "XZ", "offset": common::round(scy)}),
         ));
-        out.push(common::cylinder_step(
-            1,
-            false,
-            SHROUD_NAME,
-            [scx, scy, -OVERRUN],
-            inner_d,
-            shroud_h + 2.0 * OVERRUN,
-            None,
-            "cut",
-        ));
-        // Flared bellmouth intake cone at top (+Z)
-        let flare_h = (shroud_h * 0.25).min(6.0);
-        out.push(common::cone_step(
-            1,
-            [scx, scy, shroud_h - flare_h],
-            inner_d * 0.5,
-            (inner_d + r.shroud_wall * 1.1) * 0.5,
-            flare_h + OVERRUN,
-            "cut",
-        ));
+        out.push(common::polygon(&wall_pts));
+        out.push(common::sketch_step("sketch.finish", json!({})));
+        out.push(Step {
+            command: "solid.revolve",
+            params: json!({
+                "sketch": common::sketch_ref(3),
+                "axis": {"origin": [common::round(scx), common::round(scy), 0.0], "dir": [0.0, 0.0, 1.0]},
+                "angle": 360.0,
+                "operation": "new",
+                "body_name": SHROUD_NAME,
+            }),
+            part: 1,
+            creates: true,
+        });
     }
 
     out

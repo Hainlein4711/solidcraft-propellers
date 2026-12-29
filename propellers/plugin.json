@@ -1,7 +1,7 @@
 {
   "id": "propellers",
   "name": "Propellers & Impellers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Parametric 3D-printable propellers, ducted EDF impellers with bellmouth shrouds, centrifugal blower wheels, and ogive/parabolic nose spinners.",
   "capabilities": [

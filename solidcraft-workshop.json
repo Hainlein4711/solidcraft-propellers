@@ -3,7 +3,7 @@
   "id": "propellers",
   "name": "Propellers & Impellers",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Parametric 3D-printable propellers, ducted EDF impellers with bellmouth shrouds, centrifugal blower wheels, and ogive/parabolic nose spinners.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "propellers-0.1.0.zip", "role": "package" },
+    { "asset": "propellers-0.1.1.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/propeller-3blade.png", "role": "image" },
     { "path": "images/propeller-5blade.png", "role": "image" },
