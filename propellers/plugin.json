@@ -1,0 +1,430 @@
+{
+  "id": "propellers",
+  "name": "Propellers & Impellers",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Parametric 3D-printable propellers, ducted EDF impellers with bellmouth shrouds, centrifugal blower wheels, and ogive/parabolic nose spinners.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-propellers"
+  },
+  "runtime": {
+    "module": "propellers.wasm",
+    "commands": [
+      "inspect.measure",
+      "sketch.create",
+      "sketch.finish",
+      "sketch.line",
+      "solid.box",
+      "solid.cone",
+      "solid.cylinder",
+      "solid.extrude",
+      "solid.loft",
+      "solid.pattern.circular",
+      "solid.revolve",
+      "view.fit"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Propellers",
+        "icon": "icons/propellers.svg",
+        "entries": [
+          "propeller",
+          "ducted-impeller",
+          "blower-wheel",
+          "nose-spinner"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "name": "propeller",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Parametric Propeller",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/propeller.svg",
+          "x-solidcraft-submit-label": "Create Propeller",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-propellers#tools",
+          "properties": {
+            "blades": {
+              "type": "integer",
+              "title": "Blade count",
+              "default": 3,
+              "minimum": 2,
+              "maximum": 7,
+              "x-solidcraft-section": "Rotor & Pitch",
+              "description": "Number of evenly spaced twisted blades."
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Propeller diameter",
+              "default": 120.0,
+              "minimum": 40.0,
+              "maximum": 300.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Rotor & Pitch",
+              "description": "Tip-to-tip outer rotor diameter."
+            },
+            "pitch_deg": {
+              "type": "number",
+              "title": "Mid-span pitch angle",
+              "default": 26.0,
+              "minimum": 10.0,
+              "maximum": 55.0,
+              "unit": "deg",
+              "x-solidcraft-section": "Rotor & Pitch",
+              "description": "Blade pitch angle at mid-radius; root-to-tip twist follows constant geometric pitch."
+            },
+            "blade_chord": {
+              "type": "number",
+              "title": "Blade chord",
+              "default": 22.0,
+              "minimum": 8.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Blade Geometry",
+              "description": "Mid-span airfoil chord width."
+            },
+            "blade_thickness": {
+              "type": "number",
+              "title": "Blade thickness",
+              "default": 2.4,
+              "minimum": 1.2,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Blade Geometry",
+              "description": "Maximum airfoil thickness at mid-span."
+            },
+            "hub_diameter": {
+              "type": "number",
+              "title": "Hub diameter",
+              "default": 24.0,
+              "minimum": 10.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Shaft",
+              "description": "Central hub outer diameter."
+            },
+            "hub_height": {
+              "type": "number",
+              "title": "Hub height",
+              "default": 18.0,
+              "minimum": 8.0,
+              "maximum": 50.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Shaft",
+              "description": "Axial hub thickness."
+            },
+            "bore_diameter": {
+              "type": "number",
+              "title": "Shaft bore diameter",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 20.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Shaft",
+              "description": "Center motor shaft through-bore."
+            },
+            "d_flat": {
+              "type": "boolean",
+              "title": "D-flat shaft key",
+              "default": false,
+              "x-solidcraft-section": "Hub & Shaft",
+              "description": "Adds a D-flat key inside the shaft bore."
+            }
+          }
+        }
+      },
+      {
+        "name": "ducted-impeller",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Ducted EDF Impeller & Shroud",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/ducted-impeller.svg",
+          "x-solidcraft-submit-label": "Create EDF Impeller",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-propellers#tools",
+          "properties": {
+            "blades": {
+              "type": "integer",
+              "title": "Blade count",
+              "default": 7,
+              "minimum": 5,
+              "maximum": 11,
+              "x-solidcraft-section": "Impeller",
+              "description": "Number of high-solidity impeller blades."
+            },
+            "rotor_diameter": {
+              "type": "number",
+              "title": "Rotor diameter",
+              "default": 70.0,
+              "minimum": 40.0,
+              "maximum": 180.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Impeller",
+              "description": "Impeller rotor outer diameter."
+            },
+            "pitch_deg": {
+              "type": "number",
+              "title": "Blade pitch angle",
+              "default": 35.0,
+              "minimum": 20.0,
+              "maximum": 55.0,
+              "unit": "deg",
+              "x-solidcraft-section": "Impeller",
+              "description": "Mid-span pitch angle."
+            },
+            "height": {
+              "type": "number",
+              "title": "Rotor height",
+              "default": 20.0,
+              "minimum": 12.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Impeller",
+              "description": "Axial height of the impeller hub."
+            },
+            "hub_diameter": {
+              "type": "number",
+              "title": "Hub diameter",
+              "default": 24.0,
+              "minimum": 12.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Shroud",
+              "description": "Central hub diameter."
+            },
+            "bore_diameter": {
+              "type": "number",
+              "title": "Shaft bore diameter",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 16.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Shroud",
+              "description": "Center shaft bore."
+            },
+            "include_shroud": {
+              "type": "boolean",
+              "title": "Include bellmouth duct shroud",
+              "default": true,
+              "x-solidcraft-section": "Hub & Shroud",
+              "description": "Generates a matching duct shroud with flared intake beside the rotor."
+            },
+            "tip_clearance": {
+              "type": "number",
+              "title": "Tip clearance",
+              "default": 0.8,
+              "minimum": 0.4,
+              "maximum": 2.5,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Shroud",
+              "x-solidcraft-visible-when": { "field": "include_shroud", "eq": true },
+              "description": "Radial gap between blade tips and shroud bore."
+            },
+            "shroud_wall": {
+              "type": "number",
+              "title": "Shroud wall thickness",
+              "default": 3.0,
+              "minimum": 2.0,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Shroud",
+              "x-solidcraft-visible-when": { "field": "include_shroud", "eq": true },
+              "description": "Wall thickness of the duct shroud."
+            }
+          }
+        }
+      },
+      {
+        "name": "blower-wheel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Centrifugal Blower Impeller",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/blower-wheel.svg",
+          "x-solidcraft-submit-label": "Create Blower Wheel",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-propellers#tools",
+          "properties": {
+            "blades": {
+              "type": "integer",
+              "title": "Vane count",
+              "default": 12,
+              "minimum": 6,
+              "maximum": 24,
+              "x-solidcraft-section": "Impeller",
+              "description": "Number of radial/swept centrifugal vanes."
+            },
+            "outer_diameter": {
+              "type": "number",
+              "title": "Outer diameter",
+              "default": 75.0,
+              "minimum": 35.0,
+              "maximum": 160.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Impeller",
+              "description": "Outer diameter of the blower wheel."
+            },
+            "inner_diameter": {
+              "type": "number",
+              "title": "Intake inner diameter",
+              "default": 44.0,
+              "minimum": 18.0,
+              "maximum": 120.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Impeller",
+              "description": "Central air intake diameter."
+            },
+            "blade_angle": {
+              "type": "number",
+              "title": "Vane sweep angle",
+              "default": 20.0,
+              "minimum": 0.0,
+              "maximum": 45.0,
+              "unit": "deg",
+              "x-solidcraft-section": "Impeller",
+              "description": "Forward/backward vane sweep angle."
+            },
+            "height": {
+              "type": "number",
+              "title": "Wheel height",
+              "default": 20.0,
+              "minimum": 10.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Ring",
+              "description": "Total axial height."
+            },
+            "bore_diameter": {
+              "type": "number",
+              "title": "Shaft bore diameter",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 16.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Hub & Ring",
+              "description": "Center motor shaft bore."
+            },
+            "top_ring": {
+              "type": "boolean",
+              "title": "Top shroud ring",
+              "default": true,
+              "x-solidcraft-section": "Hub & Ring",
+              "description": "Adds an upper stiffening ring around the vane tips."
+            }
+          }
+        }
+      },
+      {
+        "name": "nose-spinner",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Propeller Nose Spinner",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/nose-spinner.svg",
+          "x-solidcraft-submit-label": "Create Nose Spinner",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-propellers#tools",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Nose profile",
+              "default": "ogive",
+              "oneOf": [
+                { "const": "ogive", "title": "Tangent ogive" },
+                { "const": "parabolic", "title": "Parabolic" },
+                { "const": "conical", "title": "Conical" }
+              ],
+              "x-solidcraft-section": "Shape",
+              "description": "Aerodynamic nose cone profile."
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Base diameter",
+              "default": 36.0,
+              "minimum": 16.0,
+              "maximum": 80.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Shape",
+              "description": "Base diameter matching the propeller hub."
+            },
+            "length": {
+              "type": "number",
+              "title": "Spinner length",
+              "default": 42.0,
+              "minimum": 18.0,
+              "maximum": 90.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Shape",
+              "description": "Axial length from base to tip."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.0,
+              "minimum": 1.4,
+              "maximum": 4.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mount & Cutouts",
+              "description": "Base flange thickness."
+            },
+            "bore_diameter": {
+              "type": "number",
+              "title": "Shaft bore diameter",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 14.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mount & Cutouts",
+              "description": "Center motor shaft bore."
+            },
+            "blade_cutouts": {
+              "type": "integer",
+              "title": "Blade root cutouts",
+              "default": 2,
+              "minimum": 0,
+              "maximum": 4,
+              "x-solidcraft-section": "Mount & Cutouts",
+              "description": "Number of evenly spaced blade root notches."
+            },
+            "cutout_width": {
+              "type": "number",
+              "title": "Cutout width",
+              "default": 12.0,
+              "minimum": 5.0,
+              "maximum": 28.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mount & Cutouts",
+              "description": "Width of each blade root cutout."
+            },
+            "cutout_height": {
+              "type": "number",
+              "title": "Cutout height",
+              "default": 10.0,
+              "minimum": 4.0,
+              "maximum": 24.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mount & Cutouts",
+              "description": "Height of each blade root cutout."
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 64,
+      "deadline_ms": 15000
+    }
+  }
+}

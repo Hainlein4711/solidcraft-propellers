@@ -1,0 +1,5 @@
+{
+  "entry": "propeller",
+  "params": { "blades": 3, "diameter": 120.0, "pitch_deg": 26.0 },
+  "expect": { "reply": { "result": { "blades": 3 } }, "model": { "body_count": 1 } }
+}

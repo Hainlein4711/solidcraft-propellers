@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Propellers</title>
+  <path d="M32 32 L12 18 L18 12 Z M32 32 L52 18 L46 12 Z M32 32 L32 54 L26 52 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round"/>
+  <path d="M32 26 A6 6 0 1 1 31.9 26 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55"/>
+</svg>

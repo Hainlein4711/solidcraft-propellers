@@ -1,0 +1,5 @@
+{
+  "entry": "propeller",
+  "params": { "diameter": 120.0, "hub_diameter": 95.0 },
+  "expect": { "error": "invalid_input" }
+}

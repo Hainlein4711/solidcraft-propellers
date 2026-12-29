@@ -1,0 +1,5 @@
+{
+  "entry": "ducted-impeller",
+  "params": { "blades": 7, "rotor_diameter": 70.0, "include_shroud": true },
+  "expect": { "reply": { "result": { "blades": 7, "include_shroud": true } }, "model": { "body_count": 2 } }
+}

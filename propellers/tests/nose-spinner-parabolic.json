@@ -1,0 +1,5 @@
+{
+  "entry": "nose-spinner",
+  "params": { "profile": "parabolic", "diameter": 44.0, "length": 50.0, "blade_cutouts": 3 },
+  "expect": { "reply": { "result": { "profile": "parabolic", "blade_cutouts": 3 } }, "model": { "body_count": 1 } }
+}

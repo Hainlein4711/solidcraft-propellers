@@ -1,0 +1,5 @@
+{
+  "entry": "nose-spinner",
+  "params": { "profile": "ogive", "diameter": 36.0, "blade_cutouts": 2 },
+  "expect": { "reply": { "result": { "profile": "ogive", "blade_cutouts": 2 } }, "model": { "body_count": 1 } }
+}

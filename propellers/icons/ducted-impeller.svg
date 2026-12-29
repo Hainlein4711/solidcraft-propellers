@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Ducted EDF Impeller</title>
+  <path d="M32 10 A22 22 0 1 1 31.9 10 Z" fill="none" stroke="#34465b" stroke-width="3.2"/>
+  <path d="M32 24 A8 8 0 1 1 31.9 24 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.4"/>
+  <path d="M32 14 L32 24 M48 24 L39 28 M46 44 L38 38 M18 44 L26 38 M16 24 L25 28" stroke="#34465b" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

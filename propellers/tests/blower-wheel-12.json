@@ -1,0 +1,5 @@
+{
+  "entry": "blower-wheel",
+  "params": { "blades": 12, "outer_diameter": 75.0, "top_ring": true },
+  "expect": { "reply": { "result": { "blades": 12, "top_ring": true } }, "model": { "body_count": 1 } }
+}
