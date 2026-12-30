@@ -117,14 +117,11 @@ mod component {
         parse(reply)
             .ok()
             .and_then(|v| {
-                v.get("body")
+                v.get("created_bodies")
+                    .and_then(Value::as_array)
+                    .and_then(|a| a.first())
                     .and_then(Value::as_str)
-                    .or_else(|| {
-                        v.get("bodies")
-                            .and_then(Value::as_array)
-                            .and_then(|a| a.first())
-                            .and_then(Value::as_str)
-                    })
+                    .or_else(|| v.get("body").and_then(Value::as_str))
                     .map(str::to_owned)
             })
             .unwrap_or_else(|| default.to_owned())
